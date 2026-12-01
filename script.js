@@ -1,107 +1,83 @@
-const menuToggle = document.querySelector('.menu-toggle');
-const mainNav = document.querySelector('.main-nav');
-
-if (menuToggle && mainNav) {
-  menuToggle.addEventListener('click', () => {
-    const isOpen = mainNav.classList.toggle('open');
-    menuToggle.setAttribute('aria-expanded', String(isOpen));
-    menuToggle.setAttribute('aria-label', isOpen ? 'Tutup menu' : 'Buka menu');
-  });
-
-  mainNav.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-      mainNav.classList.remove('open');
-      menuToggle.setAttribute('aria-expanded', 'false');
-      menuToggle.setAttribute('aria-label', 'Buka menu');
-    });
-  });
-}
+import Lenis from 'https://esm.sh/lenis@1.1.20';
+import { animate, inView, stagger } from 'https://esm.sh/motion@11.11.13';
 
 const year = document.getElementById('year');
 if (year) year.textContent = new Date().getFullYear();
 
-const inquiryForm = document.getElementById('inquiry-form');
-if (inquiryForm) {
-  inquiryForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const formData = new FormData(inquiryForm);
-    const name = String(formData.get('name') || '').trim();
-    const type = String(formData.get('type') || '').trim();
-    const location = String(formData.get('location') || '').trim();
-    const notes = String(formData.get('notes') || '').trim();
+const menuButton = document.querySelector('.menu-toggle');
+const nav = document.querySelector('.nav');
+menuButton?.addEventListener('click', () => {
+  const open = nav.classList.toggle('open');
+  menuButton.setAttribute('aria-expanded', String(open));
+  menuButton.setAttribute('aria-label', open ? 'Tutup navigasi' : 'Buka navigasi');
+});
+nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+  nav.classList.remove('open');
+  menuButton?.setAttribute('aria-expanded', 'false');
+}));
 
-    const message = [
-      'Halo ADINK CREW Furniture, saya ingin konsultasi.',
-      '',
-      `Nama: ${name}`,
-      `Kebutuhan: ${type}`,
-      `Lokasi proyek: ${location}`,
-      notes ? `Detail: ${notes}` : ''
-    ].filter(Boolean).join('\n');
+const form = document.getElementById('inquiry-form');
+form?.addEventListener('submit', event => {
+  event.preventDefault();
+  const data = new FormData(form);
+  const message = [
+    'Halo ADINK CREW Furniture, saya ingin konsultasi.',
+    '',
+    `Nama: ${String(data.get('name') || '').trim()}`,
+    `Kebutuhan: ${String(data.get('type') || '').trim()}`,
+    `Lokasi proyek: ${String(data.get('location') || '').trim()}`,
+    String(data.get('notes') || '').trim() ? `Detail: ${String(data.get('notes')).trim()}` : ''
+  ].filter(Boolean).join('\\n');
+  window.open(`https://wa.me/628812514725?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+});
 
-    const url = `https://wa.me/628812514725?text=${encodeURIComponent(message)}`;
-    window.open(url, '_blank', 'noopener,noreferrer');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!reduceMotion) {
+  // Motion handles small UI and card entrances.
+  inView('.service-row', ({ target }) => {
+    animate(target, { opacity: [0, 1], y: [28, 0] }, { duration: .75, easing: [0.22, 1, 0.36, 1] });
+  }, { margin: '0px 0px -10% 0px' });
+  inView('.work', ({ target }) => {
+    animate(target, { opacity: [0, 1], scale: [.985, 1] }, { duration: .65, easing: 'ease-out' });
+  }, { margin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.nav-cta,.contact-whatsapp,.floating-wa').forEach(el => {
+    el.addEventListener('pointerenter', () => animate(el, { y: -3 }, { duration: .18 }));
+    el.addEventListener('pointerleave', () => animate(el, { y: 0 }, { duration: .22 }));
   });
-}
 
-
-/* ADINK CREW — Scroll Reveal FIX */
-
-(() => {
-  const reduceMotion = window.matchMedia(
-    '(prefers-reduced-motion: reduce)'
-  ).matches;
-
-  const selectors = [
-    '.hero-content',
-    '.hero-visual',
-    '.section-heading',
-    '.service-card',
-    '.inspiration-tile',
-    '.about-content',
-    '.about-art',
-    '.contact-copy',
-    '.contact-form-wrap'
-  ];
-
-  const elements = [
-    ...new Set(
-      selectors.flatMap(selector =>
-        [...document.querySelectorAll(selector)]
-      )
-    )
-  ];
-
-  if (!elements.length || reduceMotion ||
-      !('IntersectionObserver' in window)) {
-    return;
-  }
-
-  /* Aktifkan efek setelah elemen dan observer siap */
-  const observer = new IntersectionObserver((entries, obs) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-revealed');
-        obs.unobserve(entry.target);
-      }
+  // GSAP + ScrollTrigger handle editorial typography and image parallax.
+  if (window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+    document.querySelectorAll('.reveal-words').forEach(heading => {
+      const text = heading.innerHTML;
+      const plain = heading.textContent.trim().split(/\\s+/);
+      heading.innerHTML = plain.map(word => `<span class="word-wrap"><span class="word">${word}</span></span>`).join(' ');
+      gsap.from(heading.querySelectorAll('.word'), {
+        yPercent: 115, opacity: 0, duration: .85, stagger: .045, ease: 'power3.out',
+        scrollTrigger: { trigger: heading, start: 'top 82%' }
+      });
     });
-  }, {
-    threshold: 0.05,
-    rootMargin: '0px 0px -3% 0px'
-  });
-
-  /* Atur jeda kartu sebelum animasi dimulai */
-  document.querySelectorAll(
-    '.service-card, .inspiration-tile'
-  ).forEach((element, index) => {
-    element.style.setProperty(
-      '--scroll-delay',
-      `${Math.min(index * 100, 200)}ms`
-    );
-  });
-
-  /* Amati elemen sebelum mengaktifkan CSS penyembunyi */
-  elements.forEach(element => observer.observe(element));
-
-  document.documentElement.classList.add('js-scroll');
-})();
+    gsap.to('.hero-image', {
+      yPercent: 12, ease: 'none',
+      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
+    });
+    gsap.utils.toArray('.service-visual img,.work img,.statement-image').forEach(image => {
+      gsap.fromTo(image, { y: 18 }, {
+        y: -18, ease: 'none',
+        scrollTrigger: { trigger: image, start: 'top bottom', end: 'bottom top', scrub: true }
+      });
+    });
+  }
+  // Lenis smooth scrolling, synchronized with GSAP when available.
+  const lenis = new Lenis({ duration: 1.08, smoothWheel: true, wheelMultiplier: .9, touchMultiplier: 1.1 });
+  if (window.gsap) {
+    gsap.ticker.add(time => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+    lenis.on('scroll', ScrollTrigger?.update);
+  } else {
+    const raf = time => { lenis.raf(time); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+  }
+} else {
+  document.documentElement.classList.add('reduced-motion');
+}

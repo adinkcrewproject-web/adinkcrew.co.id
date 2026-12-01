@@ -1,27 +1,23 @@
-# ADINK CREW Furniture — Website
+# ADINK CREW Furniture — Editorial Architecture Redesign
 
-Website statis untuk ADINK CREW Furniture, Brebes, Jawa Tengah.
+## Files
+- `index.html` — homepage, SEO metadata, services, portfolio and WhatsApp inquiry form
+- `styles.css` — responsive visual system
+- `script.js` — menu, WhatsApp form, Motion, GSAP/ScrollTrigger and Lenis
+- `assets/portfolio/` — 19 original ADINK CREW progress/work photos
+- `favicon.svg` — favicon
+- `sitemap.xml` — sitemap for adinkcrew.com
+- `CNAME` — GitHub Pages custom domain
 
-## Isi folder
-- `index.html` — struktur halaman dan konten website
-- `styles.css` — desain responsif
-- `script.js` — menu mobile, tahun footer, dan formulir konsultasi WhatsApp
-- `assets/favicon.svg` — ikon website
+## Publish on GitHub Pages
+1. Extract this ZIP.
+2. Upload the contents (not the containing folder) to the repository root on branch `main`.
+3. Keep the repository's existing GitHub Pages settings and custom domain `adinkcrew.com`.
+4. Wait for Pages to deploy, then test `https://adinkcrew.com`.
 
-## Cara unggah ke GitHub
-1. Buka repositori GitHub yang sudah dibuat.
-2. Klik **Add file → Upload files**.
-3. Unggah `index.html`, `styles.css`, dan `script.js`, serta folder `assets` beserta `favicon.svg`.
-4. Klik **Commit changes**.
-
-## Catatan
-- Nomor WhatsApp sudah disetel ke `628812514725` (nomor bisnis yang diberikan).
-- Foto eksternal diambil dari URL gambar Unsplash dan memerlukan koneksi internet.
-- Foto pada halaman adalah visual inspirasi, bukan dokumentasi proyek ADINK CREW.
-- Ubah teks layanan agar sesuai dengan layanan yang benar-benar tersedia.
-- Website ini statis; formulir konsultasi membuka WhatsApp dan tidak menyimpan data.
-- Domain khusus belum disambungkan.
-
-
-## Mobile-friendly update
-CSS includes improved small-screen spacing, touch targets, form sizing, responsive imagery, and a floating WhatsApp button. Test at common phone widths before publishing.
+## Notes
+- WhatsApp business number retained: `628812514725`.
+- Social links retained from the previous site.
+- Portfolio uses the 19 original project-progress photos supplied by ADINK CREW.
+- External Google Fonts, GSAP, Lenis and Motion CDN imports need an internet connection.
+- No build step is required; this is a static GitHub Pages site.

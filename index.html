@@ -1,159 +1,95 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f5f0e8">
-  <meta property="og:image" content="assets/adink-crew-logo-full.png">
-  <meta name="description" content="ADINK CREW Furniture melayani kebutuhan furniture custom dan interior hunian maupun ruang komersial di Brebes, Jawa Tengah. Konsultasikan kebutuhan Anda melalui WhatsApp.">
-  <meta property="og:title" content="ADINK CREW Furniture | Interior & Furniture Custom">
-  <meta property="og:description" content="Ruang nyaman, desain berkelas. Konsultasi furniture dan interior di Brebes, Jawa Tengah.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101f35">
+  <meta name="description" content="ADINK CREW Furniture menghadirkan interior, kitchen set, dan furniture custom untuk hunian serta ruang komersial. Berbasis di Brebes, Jawa Tengah.">
+  <meta property="og:title" content="ADINK CREW — Interior & Custom Furniture">
+  <meta property="og:description" content="Ruang yang dirancang dengan karakter. Interior, kitchen set, dan furniture custom.">
   <meta property="og:type" content="website">
-  <title>ADINK CREW Furniture | Interior & Furniture Custom</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://adinkcrew.com/">
+  <title>ADINK CREW — Interior & Custom Furniture</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script type="module" src="script.js"></script>
 </head>
 <body>
-  <div class="announcement">Melayani Seluruh indonesia</div>
-  <header class="site-header">
-    <a class="brand" href="#beranda" aria-label="ADINK CREW Furniture, beranda">
-      <img class="brand-logo" src="adink-crew-logo.png" alt="Logo ADINK CREW Furniture" width="56" height="50">
-      <span class="brand-copy"><strong>ADINK CREW</strong><small>FURNITURE & INTERIOR</small></span>
+  <div class="topline"><span>BREBES · JAWA TENGAH</span><span>INTERIOR / FURNITURE / SPACES</span><span>EST. ADINK CREW</span></div>
+  <header class="header" id="top">
+    <a class="brand" href="#top" aria-label="ADINK CREW beranda">
+      <img src="adink-crew-logo.png" alt="Logo ADINK CREW" class="brand-logo">
+      <span><b>ADINK CREW</b><small>FURNITURE & INTERIOR</small></span>
     </a>
-    <button class="menu-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="main-nav">
-      <span></span><span></span><span></span>
-    </button>
-    <nav id="main-nav" class="main-nav">
-      <a href="#beranda">Beranda</a>
-      <a href="#layanan">Layanan</a>
-      <a href="#inspirasi">Inspirasi</a>
-      <a href="#tentang">Tentang Kami</a>
-      <a class="nav-cta" href="#kontak">Konsultasi</a>
+    <button class="menu-toggle" aria-label="Buka navigasi" aria-expanded="false"><i></i><i></i></button>
+    <nav class="nav" aria-label="Navigasi utama">
+      <a href="#studio">Studio</a><a href="#services">Layanan</a><a href="#portfolio">Portofolio</a><a href="#approach">Proses</a><a href="#contact" class="nav-cta">Diskusikan proyek <span>↗</span></a>
     </nav>
   </header>
-
   <main>
-    <section id="beranda" class="hero">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-image" role="img" aria-label="Hasil pekerjaan interior ADINK CREW pada ruang komersial"></div>
+      <div class="hero-shade"></div>
       <div class="hero-content">
-        <p class="eyebrow"><span></span> FURNITURE • INTERIOR • CUSTOM</p>
-        <h1>Ruang nyaman,<br><em>desain berkelas.</em></h1>
-        <p class="hero-description">Wujudkan ruang yang terasa lebih personal dengan solusi furniture dan interior yang selaras dengan kebutuhan, gaya, dan aktivitas Anda.</p>
-        <div class="hero-actions">
-          <a class="button button-dark" href="#kontak">Konsultasi proyek <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="#layanan">Jelajahi layanan <span aria-hidden="true">↓</span></a>
-        </div>
-        <div class="hero-note">
-          <span class="note-icon" aria-hidden="true">⌂</span>
-          <span><strong>Berbasis di Brebes</strong><small>Jawa Tengah, Indonesia</small></span>
-        </div>
+        <p class="eyebrow light-eyebrow"><span></span> RUANG YANG PUNYA KARAKTER</p>
+        <h1 id="hero-title">Designed to<br><em>feel like home.</em></h1>
+        <p class="hero-lead">Interior dan furniture custom yang berangkat dari cara Anda hidup, bergerak, dan menikmati ruang.</p>
+        <div class="hero-links"><a href="#portfolio" class="circle-link">Lihat hasil pekerjaan <span>↓</span></a><span class="hero-index">01 — ADINK CREW / BREBES</span></div>
       </div>
-      <div class="hero-visual" role="img" aria-label="Inspirasi interior ruang keluarga bernuansa krem dan kayu">
-        <div class="hero-photo"></div>
-        <div class="photo-caption"><span>01 / INSPIRASI RUANG</span><span>Warm · Natural · Timeless</span></div>
-        <div class="floating-card"><span class="floating-line"></span><span>Desain yang terasa<br><strong>seperti rumah sendiri.</strong></span></div>
-      </div>
-      <div class="hero-bottom"><span>DESAIN YANG MENGERTI KEBUTUHAN ANDA</span><span>SCROLL UNTUK MENJELAJAHI ↓</span></div>
+      <div class="hero-side-note"><span>INTERIOR THAT<br>FEELS PERSONAL</span><b>AC.</b></div>
+      <div class="hero-bottom"><span>BREBES, INDONESIA</span><span>SCROLL TO EXPLORE ↓</span></div>
     </section>
-
-    <section class="intro section-pad">
-      <div class="section-kicker">01 — TENTANG PENDEKATAN KAMI</div>
-      <div class="intro-grid">
-        <h2>Setiap ruang punya cerita.<br><em>Mari wujudkan milik Anda.</em></h2>
-        <div><p>Kami percaya ruang yang baik bukan hanya enak dipandang, tetapi juga nyaman digunakan. ADINK CREW Furniture hadir untuk membantu Anda merencanakan kebutuhan furniture dan interior dengan pendekatan yang personal.</p><a class="text-link" href="#tentang">Kenali ADINK CREW <span aria-hidden="true">↗</span></a></div>
+    <section class="manifesto section" id="studio">
+      <div class="section-label"><span>01</span><span>THE STUDIO</span></div>
+      <div class="manifesto-main">
+        <h2 class="reveal-words">Bukan sekadar mengisi ruang. Kami membantu membentuk <em>cara Anda merasakannya.</em></h2>
+        <div class="manifesto-aside"><p>Setiap ruang memiliki kebutuhan dan cerita yang berbeda. Kami memulai dari mendengarkan, memahami fungsi, lalu merancang solusi yang terasa tepat untuk keseharian Anda.</p><a class="underlink" href="#contact">Mulai percakapan <span>↗</span></a></div>
+      </div>
+      <div class="manifesto-foot"><span>THOUGHTFUL DESIGN</span><span>FUNCTION MEETS FORM</span><span>MADE AROUND YOU</span></div>
+    </section>
+    <section class="services section" id="services">
+      <div class="section-head"><div><div class="section-label"><span>02</span><span>WHAT WE DO</span></div><h2>Ruang untuk<br><em>hidup lebih baik.</em></h2></div><p>Dari detail furniture hingga keseluruhan interior, setiap keputusan desain punya alasan: fungsi, proporsi, material, dan rasa.</p></div>
+      <div class="service-list">
+        <article class="service-row"><div class="service-no">01 /</div><div class="service-copy"><h3>Interior Hunian</h3><p>Ruang keluarga, kamar tidur, dan area rumah yang dirancang agar nyaman digunakan sekaligus mencerminkan karakter penghuninya.</p><a href="#contact">Diskusikan kebutuhan <span>↗</span></a></div><div class="service-visual"><img src="assets/portfolio/project-13.jpeg" alt="Interior ruang keluarga hasil pekerjaan ADINK CREW" loading="lazy"></div></article>
+        <article class="service-row"><div class="service-no">02 /</div><div class="service-copy"><h3>Kitchen Set &amp; Furniture</h3><p>Kitchen set, wardrobe, kabinet, meja, rak, dan furniture custom yang menyesuaikan ukuran ruang serta kebiasaan Anda.</p><a href="#contact">Diskusikan kebutuhan <span>↗</span></a></div><div class="service-visual"><img src="assets/portfolio/project-14.jpeg" alt="Kitchen set hasil pekerjaan ADINK CREW" loading="lazy"></div></article>
+        <article class="service-row"><div class="service-no">03 /</div><div class="service-copy"><h3>Interior Komersial</h3><p>Penataan kantor, ruang layanan, dan ruang usaha yang memperhatikan alur aktivitas, kenyamanan, serta identitas bisnis.</p><a href="#contact">Diskusikan kebutuhan <span>↗</span></a></div><div class="service-visual"><img src="assets/portfolio/project-01.jpeg" alt="Interior ruang komersial hasil pekerjaan ADINK CREW" loading="lazy"></div></article>
       </div>
     </section>
-
-    <section id="layanan" class="services section-pad">
-      <div class="section-heading">
-        <div><div class="section-kicker">02 — APA YANG KAMI BANTU</div><h2>Solusi untuk setiap<br><em>jenis ruang.</em></h2></div>
-        <p>Dari sudut rumah yang nyaman hingga ruang usaha yang fungsional, mulai diskusikan kebutuhan Anda bersama kami.</p>
+    <section class="portfolio section" id="portfolio">
+      <div class="section-head"><div><div class="section-label"><span>03</span><span>SELECTED WORKS</span></div><h2>Ruang yang telah<br><em>kami kerjakan.</em></h2></div><p>Beberapa dokumentasi progres dan hasil pekerjaan ADINK CREW. Setiap ruang memiliki cerita dan kebutuhan yang berbeda.</p></div>
+      <div class="portfolio-grid">
+        <figure class="work work-tall"><img src="assets/portfolio/project-01.jpeg" alt="Area tunggu ruang layanan dengan sofa built-in" loading="lazy"><figcaption><span>01 / COMMERCIAL</span><b>Ruang layanan</b></figcaption></figure>
+        <figure class="work"><img src="assets/portfolio/project-02.jpeg" alt="Panel televisi dan kabinet custom" loading="lazy"><figcaption><span>02 / CUSTOM FURNITURE</span><b>Panel & kabinet</b></figcaption></figure>
+        <figure class="work"><img src="assets/portfolio/project-03.jpeg" alt="Sofa lengkung dan meja custom" loading="lazy"><figcaption><span>03 / CUSTOM FURNITURE</span><b>Furniture custom</b></figcaption></figure>
+        <figure class="work work-wide"><img src="assets/portfolio/project-05.jpeg" alt="Area makan dan seating built-in" loading="lazy"><figcaption><span>04 / COMMERCIAL</span><b>Area makan</b></figcaption></figure>
+        <figure class="work"><img src="assets/portfolio/project-07.jpeg" alt="Wardrobe dan penyimpanan custom" loading="lazy"><figcaption><span>05 / STORAGE</span><b>Wardrobe</b></figcaption></figure>
+        <figure class="work"><img src="assets/portfolio/project-10.jpeg" alt="Kabinet dan panel interior" loading="lazy"><figcaption><span>06 / INTERIOR</span><b>Built-in cabinet</b></figcaption></figure>
+        <figure class="work"><img src="assets/portfolio/project-12.jpeg" alt="Backdrop televisi dan panel kayu" loading="lazy"><figcaption><span>07 / LIVING</span><b>TV wall</b></figcaption></figure>
+        <figure class="work"><img src="assets/portfolio/project-15.jpeg" alt="Meja resepsionis kantor" loading="lazy"><figcaption><span>08 / COMMERCIAL</span><b>Area resepsionis</b></figcaption></figure>
+        <figure class="work"><img src="assets/portfolio/project-19.jpeg" alt="Feature wall dengan detail panel dan pencahayaan" loading="lazy"><figcaption><span>09 / FEATURE WALL</span><b>Detail interior</b></figcaption></figure>
       </div>
-      <div class="service-grid">
-        <article class="service-card">
-          <div class="service-image service-image-one" role="img" aria-label="Inspirasi interior ruang keluarga"></div>
-          <div class="service-number">01</div><h3>Interior Hunian</h3><p>Inspirasi penataan ruang keluarga, kamar tidur, apartemen, dan area rumah agar terasa nyaman dan serasi.</p><a href="#kontak" class="service-link">Diskusikan kebutuhan <span>↗</span></a>
-        </article>
-        <article class="service-card">
-          <div class="service-image service-image-two" role="img" aria-label="Inspirasi kitchen set custom"></div>
-          <div class="service-number">02</div><h3>Furniture Custom</h3><p>Rencanakan kebutuhan kitchen set, lemari, meja, rak, dan furniture yang menyesuaikan ukuran serta fungsi ruang.</p><a href="#kontak" class="service-link">Diskusikan kebutuhan <span>↗</span></a>
-        </article>
-        <article class="service-card">
-          <div class="service-image service-image-three" role="img" aria-label="Inspirasi interior kantor modern"></div>
-          <div class="service-number">03</div><h3>Ruang Komersial</h3><p>Referensi penataan kantor, toko, kafe, dan ruang usaha dengan perhatian pada kenyamanan dan identitas bisnis.</p><a href="#kontak" class="service-link">Diskusikan kebutuhan <span>↗</span></a>
-        </article>
-      </div>
-      <p class="disclaimer">Ruang dan gambar pada website ini merupakan visual inspirasi, bukan dokumentasi proyek ADINK CREW Furniture.</p>
+      <p class="portfolio-note">DOKUMENTASI PROGRES DAN HASIL PEKERJAAN ADINK CREW FURNITURE.</p>
     </section>
-
-    <section id="inspirasi" class="inspiration section-pad">
-      <div class="section-heading">
-        <div><div class="section-kicker">03 — ARAH VISUAL</div><h2>Inspirasi ruang,<br><em>gaya yang abadi.</em></h2></div>
-        <p>Palet warna natural, tekstur kayu, dan bentuk sederhana sebagai titik awal untuk menemukan karakter ruang Anda.</p>
-      </div>
-      <div class="inspiration-grid">
-        <div class="inspiration-tile tile-large"><div class="inspiration-photo inspiration-photo-one"></div><span>01 / LIVING</span><h3>Hangat dan menenangkan</h3></div>
-        <div class="inspiration-tile"><div class="inspiration-photo inspiration-photo-two"></div><span>02 / KITCHEN</span><h3>Rapi dan fungsional</h3></div>
-        <div class="inspiration-tile"><div class="inspiration-photo inspiration-photo-three"></div><span>03 / WORKSPACE</span><h3>Fokus dan produktif</h3></div>
-      </div>
-      <div class="inspiration-footer"><span>VISUAL REFERENSI / BUKAN PORTOFOLIO PROYEK</span><a href="#kontak" class="text-link">Ceritakan ide Anda <span>↗</span></a></div>
+    <section class="statement">
+      <div class="statement-image"></div>
+      <div class="statement-panel"><div class="section-label light-label"><span>04</span><span>OUR APPROACH</span></div><p class="statement-quote">“Good spaces are not only seen. They are <em>felt.</em>”</p><p class="statement-copy">Desain yang baik harus bekerja untuk kehidupan nyata. Indah dipandang, nyaman digunakan, dan dipikirkan sampai ke detailnya.</p><span class="statement-sign">ADINK CREW — FURNITURE & INTERIOR</span></div>
     </section>
-
-    <section id="tentang" class="about section-pad">
-      <div class="about-art"><div class="about-art-image"></div><div class="about-stamp">ADINK CREW<br><span>FURNITURE & INTERIOR</span></div></div>
-      <div class="about-content"><div class="section-kicker">04 — TENTANG ADINK CREW</div><h2>Dimulai dari kebutuhan Anda.</h2><p>ADINK CREW Furniture berbasis di Brebes, Jawa Tengah, dan terbuka untuk berdiskusi tentang kebutuhan furniture serta interior hunian maupun ruang usaha.</p><p>Setiap kebutuhan memiliki ukuran, fungsi, dan anggaran yang berbeda. Karena itu, langkah awal terbaik adalah berdiskusi agar kebutuhan dan ruang lingkup pekerjaan menjadi jelas.</p>
-        <div class="values-list"><div><span>01</span><strong>Diskusi kebutuhan</strong></div><div><span>02</span><strong>Rencana dan penawaran</strong></div><div><span>03</span><strong>Kesepakatan pekerjaan</strong></div></div>
-        <a class="button button-dark" href="#kontak">Mulai percakapan <span>↗</span></a>
-      </div>
+    <section class="approach section" id="approach">
+      <div class="section-label"><span>05</span><span>HOW WE WORK</span></div>
+      <div class="approach-head"><h2>Dimulai dari<br><em>memahami Anda.</em></h2><p>Proses yang jelas membantu setiap ide berkembang menjadi rencana yang realistis dan terarah.</p></div>
+      <div class="steps"><article><span>01</span><h3>Kenali kebutuhan</h3><p>Ceritakan ruang, aktivitas, ukuran, referensi, dan hal yang ingin Anda capai.</p></article><article><span>02</span><h3>Rancang solusi</h3><p>Diskusikan konsep, material, detail pekerjaan, lokasi, anggaran, dan waktu.</p></article><article><span>03</span><h3>Sepakati rencana</h3><p>Tinjau penawaran dan ruang lingkup pekerjaan sebelum proses dimulai.</p></article></div>
     </section>
-
-    <section class="process section-pad">
-      <div class="section-kicker">05 — LANGKAH SEDERHANA</div><h2>Mulai dari obrolan,<br><em>lanjut ke perencanaan.</em></h2>
-      <div class="process-grid">
-        <div><span>01</span><h3>Ceritakan kebutuhan</h3><p>Jelaskan jenis ruang, furniture yang dibutuhkan, ukuran, atau ide yang Anda miliki.</p></div>
-        <div><span>02</span><h3>Diskusikan detail</h3><p>Bahas lokasi, material yang diinginkan, perkiraan anggaran, dan waktu pengerjaan.</p></div>
-        <div><span>03</span><h3>Tinjau penawaran</h3><p>Ruang lingkup, harga, jadwal, dan tahap pekerjaan dikonfirmasi sebelum pekerjaan disepakati.</p></div>
-      </div>
-    </section>
-
-    <section id="kontak" class="contact section-pad">
-      <div class="contact-copy"><div class="section-kicker">06 — HUBUNGI KAMI</div><h2>Punya ruang yang ingin<br><em>Anda wujudkan?</em></h2><p>Ceritakan rencana Anda kepada ADINK CREW Furniture. Mari mulai dengan diskusi tentang kebutuhan ruang dan furniture Anda.</p>
-        <div class="contact-details"><div><span class="contact-icon">⌖</span><span><small>LOKASI</small><strong>Brebes, Jawa Tengah, Indonesia</strong></span></div><div><span class="contact-icon">↗</span><span><small>WHATSAPP BISNIS</small><strong>0881-2514-725</strong></span></div></div>
-        <a class="button button-light" href="https://wa.me/628812514725?text=Halo%20ADINK%20CREW%20Furniture%2C%20saya%20ingin%20konsultasi%20kebutuhan%20interior%20atau%20furniture." target="_blank" rel="noopener noreferrer">Chat via WhatsApp <span>↗</span></a>
-      </div>
-      <div class="contact-form-wrap">
-        <form id="inquiry-form" class="inquiry-form">
-          <p class="form-eyebrow">CERITAKAN RENCANA ANDA</p>
-          <label for="customer-name">Nama Anda</label><input id="customer-name" name="name" type="text" placeholder="Nama lengkap" required>
-          <label for="project-type">Kebutuhan utama</label><select id="project-type" name="type" required><option value="">Pilih kebutuhan</option><option>Interior rumah</option><option>Kitchen set / lemari</option><option>Furniture custom</option><option>Kantor / toko / ruang usaha</option><option>Lainnya</option></select>
-          <label for="project-location">Lokasi proyek</label><input id="project-location" name="location" type="text" placeholder="Contoh: Brebes" required>
-          <label for="project-notes">Detail singkat (opsional)</label><textarea id="project-notes" name="notes" rows="3" placeholder="Ukuran ruang, ide, atau perkiraan kebutuhan"></textarea>
-          <button class="button button-dark form-submit" type="submit">Kirim melalui WhatsApp <span>↗</span></button>
-          <small class="form-note">Formulir ini akan membuka WhatsApp dengan pesan yang sudah disiapkan. Tidak ada data yang disimpan di website.</small>
-        </form>
-      </div>
+    <section class="contact section" id="contact">
+      <div class="contact-intro"><div class="section-label light-label"><span>06</span><span>LET'S TALK</span></div><h2>Ada ruang yang ingin Anda <em>wujudkan?</em></h2><p>Ceritakan ide dan kebutuhan Anda. Kita mulai dari percakapan sederhana.</p><div class="contact-meta"><span>BREBES, JAWA TENGAH</span><span>WHATSAPP · 0881 2514 725</span></div><a class="contact-whatsapp" href="https://wa.me/628812514725?text=Halo%20ADINK%20CREW%2C%20saya%20ingin%20konsultasi%20interior%20atau%20furniture." target="_blank" rel="noopener">Chat WhatsApp <span>↗</span></a></div>
+      <form class="contact-form" id="inquiry-form"><p class="form-title">CERITAKAN PROYEK ANDA</p><label for="customer-name">Nama</label><input id="customer-name" name="name" placeholder="Nama Anda" required><label for="project-type">Jenis kebutuhan</label><select id="project-type" name="type" required><option value="">Pilih kebutuhan</option><option>Interior hunian</option><option>Kitchen set / wardrobe</option><option>Furniture custom</option><option>Interior komersial</option><option>Lainnya</option></select><label for="project-location">Lokasi proyek</label><input id="project-location" name="location" placeholder="Kota / kabupaten" required><label for="project-notes">Ceritakan sedikit rencana Anda</label><textarea id="project-notes" name="notes" rows="3" placeholder="Ukuran ruang, ide, kebutuhan, atau perkiraan anggaran"></textarea><button type="submit">Kirim konsultasi <span>↗</span></button><small>Pesan akan disiapkan dan dikirim melalui WhatsApp. Data tidak disimpan di website.</small></form>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <a class="brand footer-brand" href="#beranda"><img class="brand-logo footer-logo" src="adink-crew-logo.png" alt="Logo ADINK CREW Furniture" width="50" height="44"><span class="brand-copy"><strong>ADINK CREW</strong><small>FURNITURE & INTERIOR</small></span></a>
-    <p>Ruang nyaman, desain berkelas.</p>
-    <div class="social-links" aria-label="Media sosial ADINK CREW">
-      <a href="https://www.facebook.com/profile.php?id=61596043196299" target="_blank" rel="noopener noreferrer" aria-label="Facebook ADINK CREW">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5V10H7v3h2.8v8z"/></svg>
-        <span>Facebook</span>
-      </a>
-      <a href="https://www.instagram.com/adinkcrew.project/" target="_blank" rel="noopener noreferrer" aria-label="Instagram ADINK CREW">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.8" r="1.2" fill="currentColor"/></svg>
-        <span>Instagram</span>
-      </a>
-      <a href="https://youtube.com/@adinkcrew" target="_blank" rel="noopener noreferrer" aria-label="YouTube ADINK CREW">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#fbf9f5"/></svg>
-        <span>YouTube</span>
-      </a>
-    </div>
-    <div class="footer-bottom"><span>© <span id="year"></span> ADINK CREW Furniture</span><span>Brebes · Jawa Tengah · Indonesia</span><a href="#beranda">Kembali ke atas ↑</a></div>
-  </footer>
-  <a class="floating-whatsapp" href="https://wa.me/628812514725?text=Halo%20ADINK%20CREW%20Furniture%2C%20saya%20ingin%20konsultasi." target="_blank" rel="noopener noreferrer" aria-label="Hubungi ADINK CREW melalui WhatsApp"><svg class="whatsapp-icon" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.02 3.2a12.35 12.35 0 0 0-10.6 18.7L3.7 28.8l7.08-1.86A12.36 12.36 0 1 0 16.02 3.2Zm0 22.48c-1.9 0-3.77-.5-5.4-1.45l-.39-.23-4.2 1.1 1.12-4.1-.25-.42a10.1 10.1 0 1 1 9.12 5.1Zm5.55-7.58c-.3-.15-1.77-.87-2.05-.97-.28-.1-.48-.15-.68.15-.2.3-.78.97-.96 1.17-.18.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.68-2.08-.18-.3-.02-.46.13-.61.13-.13.3-.35.45-.53.15-.18.2-.3.3-.5.1-.2.05-.38-.03-.53-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.53.07-.81.38-.28.3-1.06 1.03-1.06 2.5s1.09 2.9 1.24 3.1c.15.2 2.14 3.27 5.19 4.59.73.31 1.3.5 1.74.64.73.23 1.4.2 1.92.12.59-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.18-1.42-.08-.13-.28-.2-.58-.35Z"/></svg><small>Konsultasi</small></a>
-  <script src="script.js"></script>
+  <footer class="footer"><a class="brand footer-brand" href="#top"><img src="adink-crew-logo.png" alt="" class="brand-logo"><span><b>ADINK CREW</b><small>FURNITURE &amp; INTERIOR</small></span></a><p>Spaces shaped around you.</p><div class="footer-social"><a href="https://www.instagram.com/adinkcrew.project/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.facebook.com/profile.php?id=61596043196299" target="_blank" rel="noopener">Facebook ↗</a><a href="https://youtube.com/@adinkcrew" target="_blank" rel="noopener">YouTube ↗</a></div><div class="footer-bottom"><span>© <span id="year"></span> ADINK CREW Furniture</span><span>BREBES · JAWA TENGAH · INDONESIA</span><a href="#top">BACK TO TOP ↑</a></div></footer>
+  <a class="floating-wa" href="https://wa.me/628812514725?text=Halo%20ADINK%20CREW%2C%20saya%20ingin%20konsultasi." target="_blank" rel="noopener" aria-label="Chat WhatsApp ADINK CREW">WA <span>CONSULT</span></a>
 </body>
 </html>

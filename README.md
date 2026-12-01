@@ -21,3 +21,10 @@
 - Portfolio uses the 19 original project-progress photos supplied by ADINK CREW.
 - External Google Fonts, GSAP, Lenis and Motion CDN imports need an internet connection.
 - No build step is required; this is a static GitHub Pages site.
+
+
+## Penyempurnaan versi 2
+- Galeri portofolio menampilkan seluruh 19 foto proyek yang tersedia.
+- Layout galeri memakai aliran grid padat agar komposisi lebih rapi.
+- Tombol WhatsApp melayang diselaraskan dengan palet navy.
+- Inisialisasi sinkronisasi Lenis/ScrollTrigger dibuat lebih aman.

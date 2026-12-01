@@ -27,7 +27,7 @@ form?.addEventListener('submit', event => {
     `Kebutuhan: ${String(data.get('type') || '').trim()}`,
     `Lokasi proyek: ${String(data.get('location') || '').trim()}`,
     String(data.get('notes') || '').trim() ? `Detail: ${String(data.get('notes')).trim()}` : ''
-  ].filter(Boolean).join('\\n');
+  ].filter(Boolean).join('\n');
   window.open(`https://wa.me/628812514725?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
 });
 
@@ -73,7 +73,7 @@ if (!reduceMotion) {
   if (window.gsap) {
     gsap.ticker.add(time => lenis.raf(time * 1000));
     gsap.ticker.lagSmoothing(0);
-    lenis.on('scroll', ScrollTrigger?.update);
+    if (window.ScrollTrigger) lenis.on('scroll', () => window.ScrollTrigger.update());
   } else {
     const raf = time => { lenis.raf(time); requestAnimationFrame(raf); };
     requestAnimationFrame(raf);

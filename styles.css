@@ -14,9 +14,56 @@
 @media(max-width:680px){.topline{padding:0 18px;font-size:7px}.topline span:nth-child(2){display:none}.header{height:72px;padding:0 20px}.brand-logo{width:42px;height:42px}.brand b{font-size:11px}.brand small{font-size:7px}.menu-toggle{display:flex;flex-direction:column;gap:6px;border:0;background:transparent;padding:10px}.menu-toggle i{display:block;width:23px;height:1px;background:var(--navy)}.nav{display:none;position:absolute;top:71px;left:0;right:0;padding:15px 22px 22px;background:var(--paper);flex-direction:column;align-items:stretch;gap:0;box-shadow:0 12px 22px #101f3514}.nav.open{display:flex}.nav>a{padding:13px 5px}.nav .nav-cta{text-align:center;margin-top:8px}.hero{height:calc(90svh - 72px);min-height:610px;max-height:780px}.hero-image{background-position:42% center}.hero-shade{background:linear-gradient(90deg,rgba(8,22,39,.78),rgba(8,22,39,.25)),linear-gradient(0deg,rgba(8,22,39,.45),transparent 40%)}.hero-content{left:7%;right:7%;top:48%;transform:translateY(-42%)}h1{font-size:clamp(55px,14vw,82px)}.hero-lead{font-size:12px;max-width:330px}.hero-links{align-items:flex-start;flex-direction:column;gap:18px}.hero-side-note{display:none}.hero-bottom{left:7%;right:7%;font-size:7px}.section{padding:68px 22px}.manifesto-main{grid-template-columns:1fr;gap:25px;margin:30px 0 45px}.manifesto h2,.section-head h2,.approach h2{font-size:clamp(38px,10vw,52px)}.manifesto-foot{font-size:6px;gap:8px}.section-head,.approach-head{display:block;margin-bottom:32px}.section-head>p,.approach-head>p{margin-top:18px}.service-row{grid-template-columns:35px 1fr;gap:10px;padding:24px 0}.service-visual{grid-column:2;height:220px;margin-top:7px}.service-copy h3{font-size:27px}.service-copy p{font-size:11px}.portfolio-grid{grid-template-columns:1fr 1fr;grid-auto-rows:185px;gap:9px}.work-tall{grid-row:span 2}.work-wide{grid-column:span 2}.work figcaption{left:10px;bottom:10px}.work figcaption b{font-size:15px}.work figcaption span{font-size:6px}.statement{grid-template-columns:1fr}.statement-image{min-height:280px}.statement-panel{padding:48px 25px 55px}.statement-quote{font-size:37px;margin:25px 0 15px}.steps{grid-template-columns:1fr;gap:22px}.steps article{display:grid;grid-template-columns:30px 1fr;column-gap:10px}.steps article>span{grid-row:span 2}.steps h3{margin:0 0 5px}.steps p{grid-column:2}.contact{grid-template-columns:1fr;gap:35px}.contact-intro h2{font-size:43px}.contact-form{padding:24px 18px}.contact-form input,.contact-form select,.contact-form textarea{font-size:16px;min-height:45px}.footer{padding:38px 22px 20px}.footer-bottom{flex-direction:column;gap:8px}.floating-wa{right:12px;bottom:12px;padding:11px 14px}.floating-wa span{display:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
-/* Editorial luxury refinements */
+ /* Editorial luxury refinements */
 .portfolio-grid .work{isolation:isolate}
 .portfolio-grid .work img{will-change:transform}
 .work figcaption{left:22px;bottom:20px}
 .work figcaption b{font-size:clamp(17px,1.6vw,22px)}
 @media(max-width:680px){.work figcaption{left:10px;bottom:11px}.work figcaption b{font-size:15px}}
+
+/* ADINK CREW — Paket Interior polish */
+.services .section-head{margin-bottom:64px}
+.services .section-head>p{max-width:365px}
+.service-list{position:relative}
+.service-row{position:relative;isolation:isolate;padding:36px 0;transition:border-color .35s ease}
+.service-row:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--blue);transform:scaleY(0);transform-origin:top;transition:transform .45s ease;z-index:-1}
+.service-row:hover:before{transform:scaleY(1)}
+.service-no{font-size:10px;letter-spacing:.12em;color:var(--blue);font-weight:700}
+.service-copy{padding:8px 0}
+.service-copy h3{transition:color .3s ease}
+.service-row:hover .service-copy h3{color:var(--blue)}
+.service-copy p{max-width:490px;margin:10px 0 16px}
+.service-copy a{position:relative;padding:9px 0;border-bottom-color:#b9c6ce;transition:color .3s,border-color .3s}
+.service-copy a:hover{color:var(--blue);border-bottom-color:var(--blue)}
+.service-copy a span{display:inline-block;transition:transform .3s}
+.service-copy a:hover span{transform:translate(4px,-3px)}
+.service-visual{height:285px;position:relative;border:1px solid #dce2e4;box-shadow:0 10px 30px rgba(16,31,53,.06)}
+.service-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(16,31,53,.10),transparent 48%,rgba(16,31,53,.08));pointer-events:none;opacity:.55;transition:opacity .4s}
+.service-visual img{transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .6s}
+.service-row:hover .service-visual img{transform:scale(1.055);filter:saturate(1.06)}
+.service-row:hover .service-visual:after{opacity:.15}
+.service-row:nth-child(even) .service-visual{box-shadow:0 14px 34px rgba(16,31,53,.09)}
+/* Keep the typography-only ceiling artwork intentional and polished */
+.service-row .service-visual[style*="linear-gradient"]{border:1px solid #b9cbd6;position:relative;overflow:hidden}
+.service-row .service-visual[style*="linear-gradient"]:before{content:"";position:absolute;width:210px;height:210px;border:1px solid rgba(255,255,255,.55);border-radius:50%;top:-105px;right:-55px}
+.service-row .service-visual[style*="linear-gradient"] strong{letter-spacing:-.035em}
+@media(max-width:900px){.service-row{padding:28px 0}.service-visual{height:245px}}
+@media(max-width:680px){
+ .services .section-head{margin-bottom:38px}
+ .service-row{padding:25px 0;grid-template-columns:30px 1fr;gap:9px}
+ .service-copy{padding:3px 0}
+ .service-copy h3{font-size:27px;line-height:1.18}
+ .service-copy p{font-size:12px;line-height:1.85;margin:9px 0 12px}
+ .service-copy a{font-size:10px}
+ .service-visual{height:225px;margin-top:9px;grid-column:2}
+}
+@media(prefers-reduced-motion:no-preference){
+ .service-row{animation:serviceFadeUp .65s both;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+ .service-row:nth-child(2){animation-delay:.05s}
+ .service-row:nth-child(3){animation-delay:.1s}
+ .service-row:nth-child(4){animation-delay:.15s}
+ .service-row:nth-child(5){animation-delay:.2s}
+ .service-row:nth-child(6){animation-delay:.25s}
+ .service-row:nth-child(7){animation-delay:.3s}
+}
+@keyframes serviceFadeUp{from{opacity:.65;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}

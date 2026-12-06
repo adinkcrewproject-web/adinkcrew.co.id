@@ -53,6 +53,17 @@
   }
 }
 </script>
+
+<style>
+/* Desktop only: balance the two portfolio photos without changing mobile layout. */
+@media (min-width: 641px) {
+  .portfolio .portfolio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 300px;
+  }
+}
+</style>
+
 </head>
 <body>
 <div class="topline"><span>BREBES · JAWA TENGAH</span><span>KITCHEN SET / CUSTOM INTERIOR</span><span>ADINK CREW</span></div>
@@ -134,11 +145,11 @@
       <p>Selain pekerjaan kitchen set, berikut beberapa dokumentasi interior ADINK CREW untuk area ruang makan dan ruang keluarga.</p>
     </div>
     <div class="portfolio-grid">
-      <figure class="work work-wide">
+      <figure class="work">
         <img src="assets/portfolio/project-04.jpeg" alt="Ruang makan dari portofolio interior ADINK CREW" loading="lazy">
         <figcaption><span>ADINK CREW / DINING</span><b>Penataan ruang makan</b></figcaption>
       </figure>
-      <figure class="work work-wide">
+      <figure class="work">
         <img src="assets/portfolio/project-13.jpeg" alt="Ruang keluarga dari portofolio interior ADINK CREW" loading="lazy">
         <figcaption><span>ADINK CREW / LIVING</span><b>Ruang keluarga</b></figcaption>
       </figure>

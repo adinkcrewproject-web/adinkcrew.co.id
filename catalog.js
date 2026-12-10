@@ -1,127 +1,157 @@
 /*
- * ADINK CREW — Katalog carousel
- * Dipanggil dari script.js dengan: import './catalog-carousel.js';
+ * KATALOG MODEL PROYEK ADINK CREW
+ * Foto-foto di katalog ini berasal dari dokumentasi/gambar proyek yang pernah dibagikan
+ * dan aset portofolio website ADINK CREW.
+ *
+ * Untuk menambah model:
+ * { id: 'kode-unik', title: 'Nama Model', image: 'assets/katalog/nama-file.webp' }
+ *
+ * Foto baru disimpan di folder assets/katalog/. Gunakan format WebP dan nama file
+ * huruf kecil tanpa spasi. Pelanggan dapat memilih lebih dari satu model.
  */
-function setupCatalogCarousel() {
-  const gallery = document.getElementById('catalog-grid');
-  if (!gallery || gallery.dataset.carouselObserverReady) return;
-  gallery.dataset.carouselObserverReady = 'true';
 
-  const css = document.createElement('style');
-  css.textContent = `
-    .contact-form .catalog-picker{min-width:0}
-    .contact-form .catalog-carousel{position:relative;min-width:0}
-    .contact-form .catalog-carousel-viewport{overflow:hidden;min-width:0}
-    .contact-form .catalog-carousel-track{
-      display:flex!important;flex-wrap:nowrap!important;gap:12px;
-      overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
-      scroll-behavior:smooth;padding:2px 2px 10px;
-      scrollbar-width:none;-ms-overflow-style:none;
+export const ADINK_CATALOG = {
+  'kamar-tidur': [
+    {
+      id: 'bedroom-001',
+      title: 'Wardrobe Kamar Tidur',
+      image: 'assets/portfolio/project-06.jpeg'
     }
-    .contact-form .catalog-carousel-track::-webkit-scrollbar{display:none}
-    .contact-form .catalog-carousel-track>.catalog-card{
-      flex:0 0 calc((100% - 24px)/3);width:calc((100% - 24px)/3);
-      min-width:0;scroll-snap-align:start;margin:0;
+  ],
+
+  'kitchen-set': [
+    {
+      id: 'kitchen-001',
+      title: 'Kitchen Set Biru Modern',
+      image: 'assets/katalog/kitchen-set-biru.webp'
+    },
+    {
+      id: 'kitchen-002',
+      title: 'Kitchen Set Custom ADINK CREW',
+      image: 'assets/portfolio/kitchen-set-custom-brebes.webp'
+    },
+    {
+      id: 'kitchen-003',
+      title: 'Kitchen Set & Kabinet Dapur',
+      image: 'assets/portfolio/project-14.jpeg'
     }
-    .contact-form .catalog-carousel-track>.catalog-card img{
-      width:100%;height:118px;object-fit:cover;
+  ],
+
+  'ruang-tamu': [
+    {
+      id: 'living-001',
+      title: 'Ruang Keluarga & TV Wall',
+      image: 'assets/portfolio/project-13.jpeg'
+    },
+    {
+      id: 'living-002',
+      title: 'Panel Televisi Minimalis',
+      image: 'assets/portfolio/project-12.jpeg'
     }
-    .contact-form .catalog-carousel-track>.catalog-card span{
-      min-height:34px;padding:8px 9px;font-size:10px;line-height:1.4;
+  ],
+
+  'ruang-makan': [
+    {
+      id: 'dining-001',
+      title: 'Kabinet Area Makan',
+      image: 'assets/portfolio/project-08.jpeg'
+    },
+    {
+      id: 'dining-002',
+      title: 'Interior Area Makan',
+      image: 'assets/portfolio/project-04.jpeg'
     }
-    .contact-form .catalog-carousel-controls{
-      display:flex;justify-content:flex-end;align-items:center;gap:7px;
-      margin:0 0 9px;
+  ],
+
+  'ruang-kerja': [
+    {
+      id: 'office-001',
+      title: 'Interior Kantor & Workstation',
+      image: 'assets/katalog/interior-kantor-workstation.webp'
+    },
+    {
+      id: 'office-002',
+      title: 'Ruang Direktur & Meja Kerja',
+      image: 'assets/katalog/interior-kantor-direktur.webp'
+    },
+    {
+      id: 'office-003',
+      title: 'Kabinet Ruang Kerja',
+      image: 'assets/portfolio/project-09.jpeg'
+    },
+    {
+      id: 'office-004',
+      title: 'Interior Kantor ADINK CREW',
+      image: 'assets/portfolio/project-17.jpeg'
     }
-    .contact-form .catalog-carousel-controls small{
-      margin:0 auto 0 0;color:#718096;font-size:10px;
+  ],
+
+  'interior-komersial': [
+    {
+      id: 'commercial-001',
+      title: 'Area Makan & Booth',
+      image: 'assets/portfolio/project-05.jpeg'
+    },
+    {
+      id: 'commercial-002',
+      title: 'Meja Resepsionis',
+      image: 'assets/portfolio/project-15.jpeg'
+    },
+    {
+      id: 'commercial-003',
+      title: 'Area Layanan',
+      image: 'assets/portfolio/project-01.jpeg'
     }
-    .contact-form .catalog-arrow{
-      display:grid;place-items:center;width:32px;height:32px;
-      border:1px solid #cbd5dc;background:#fff;color:#173b5d;
-      border-radius:50%;font-size:19px;line-height:1;cursor:pointer;
-      transition:background .2s,color .2s,border-color .2s;
+  ],
+
+  'plafon': [
+    {
+      id: 'ceiling-001',
+      title: 'Plafon PVC & Lampu Dekoratif',
+      image: 'assets/katalog/plafon-pvc-ruang-tamu.webp'
+    },
+    {
+      id: 'ceiling-002',
+      title: 'Plafon Gypsum Bertingkat',
+      image: 'assets/katalog/plafon-gypsum-ruang-keluarga.webp'
+    },
+    {
+      id: 'ceiling-003',
+      title: 'Plafon PVC Minimalis',
+      image: 'assets/portfolio/plafon-pvc-brebes.webp'
+    },
+    {
+      id: 'ceiling-004',
+      title: 'Plafon Gypsum LED',
+      image: 'assets/portfolio/plafon-gypsum-brebes.webp'
     }
-    .contact-form .catalog-arrow:hover{background:#101f35;color:#fff;border-color:#101f35}
-    .contact-form .catalog-arrow:disabled{opacity:.32;cursor:default}
-    .contact-form .catalog-arrow:focus-visible{outline:2px solid #477fa8;outline-offset:2px}
-    @media(max-width:680px){
-      .contact-form .catalog-carousel-track{gap:9px}
-      .contact-form .catalog-carousel-track>.catalog-card{flex-basis:78%;width:78%}
-      .contact-form .catalog-carousel-track>.catalog-card img{height:150px}
-      .contact-form .catalog-carousel-controls{margin-bottom:8px}
+  ],
+
+  'furniture-custom': [
+    {
+      id: 'furniture-001',
+      title: 'Panel & Kabinet Custom',
+      image: 'assets/portfolio/project-02.jpeg'
+    },
+    {
+      id: 'furniture-002',
+      title: 'Sofa Lengkung Custom',
+      image: 'assets/portfolio/project-03.jpeg'
+    },
+    {
+      id: 'furniture-003',
+      title: 'TV Wall Unit',
+      image: 'assets/portfolio/project-10.jpeg'
+    },
+    {
+      id: 'furniture-004',
+      title: 'Partisi Dekoratif',
+      image: 'assets/portfolio/project-11.jpeg'
+    },
+    {
+      id: 'furniture-005',
+      title: 'Panel Dinding Custom',
+      image: 'assets/portfolio/project-18.jpeg'
     }
-  `;
-  document.head.appendChild(css);
-
-  function convertCards() {
-    if (gallery.querySelector('.catalog-carousel')) return;
-    const cards = [...gallery.querySelectorAll(':scope > .catalog-card')];
-    if (!cards.length) return;
-
-    const carousel = document.createElement('div');
-    carousel.className = 'catalog-carousel';
-
-    const controls = document.createElement('div');
-    controls.className = 'catalog-carousel-controls';
-
-    const hint = document.createElement('small');
-    hint.textContent = 'Geser untuk melihat model lainnya';
-
-    const prev = document.createElement('button');
-    prev.type = 'button';
-    prev.className = 'catalog-arrow catalog-arrow-prev';
-    prev.setAttribute('aria-label', 'Lihat model sebelumnya');
-    prev.innerHTML = '&#8249;';
-
-    const next = document.createElement('button');
-    next.type = 'button';
-    next.className = 'catalog-arrow catalog-arrow-next';
-    next.setAttribute('aria-label', 'Lihat model berikutnya');
-    next.innerHTML = '&#8250;';
-
-    controls.append(hint, prev, next);
-
-    const viewport = document.createElement('div');
-    viewport.className = 'catalog-carousel-viewport';
-
-    const track = document.createElement('div');
-    track.className = 'catalog-carousel-track';
-    cards.forEach(card => track.appendChild(card));
-    viewport.appendChild(track);
-    carousel.append(controls, viewport);
-    gallery.replaceChildren(carousel);
-
-    const step = () => {
-      const card = track.querySelector('.catalog-card');
-      return card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(track).gap || 0) : track.clientWidth;
-    };
-
-    function updateButtons() {
-      const max = track.scrollWidth - track.clientWidth;
-      prev.disabled = track.scrollLeft <= 2;
-      next.disabled = track.scrollLeft >= max - 2;
-      const canScroll = max > 2;
-      prev.hidden = next.hidden = !canScroll;
-      hint.textContent = canScroll ? 'Geser atau gunakan tombol panah untuk melihat model lainnya' : 'Semua model ditampilkan';
-    }
-
-    prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
-    next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
-    track.addEventListener('scroll', updateButtons, { passive: true });
-    window.addEventListener('resize', updateButtons);
-    requestAnimationFrame(updateButtons);
-  }
-
-  const observer = new MutationObserver(() => {
-    if (!gallery.querySelector('.catalog-carousel')) convertCards();
-  });
-  observer.observe(gallery, { childList: true });
-  convertCards();
-}
-
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', setupCatalogCarousel, { once: true });
-} else {
-  setupCatalogCarousel();
-}
+  ]
+};

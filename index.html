@@ -47,6 +47,40 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css"><script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script><script type="module" src="script.js"></script>
+
+<style>
+/* Galeri foto layanan: dua foto sejajar di desktop, bertumpuk di ponsel. */
+.service-visual--gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  height: 285px;
+  overflow: hidden;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.service-visual--gallery:after { display: none; }
+.service-visual--gallery img {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  object-fit: cover;
+  border: 1px solid #dce2e4;
+  box-shadow: 0 10px 25px rgba(16,31,53,.07);
+}
+@media (max-width: 680px) {
+  .service-visual--gallery {
+    grid-template-columns: 1fr;
+    height: auto;
+    overflow: visible;
+  }
+  .service-visual--gallery img {
+    height: 205px;
+  }
+}
+</style>
+
 </head>
 <body>
 <div class="topline"><span>BREBES · JAWA TENGAH</span><span>INTERIOR / FURNITURE / SPACES</span><span>EST. ADINK CREW</span></div>
@@ -63,11 +97,11 @@
 <div class="service-list">
 <article class="service-row"><div class="service-no">01 /</div><div class="service-copy"><h3>Ruang Tamu &amp; Keluarga</h3><p>Backdrop TV, panel dinding, kabinet, partisi, sofa custom, dan penataan ruang keluarga.</p><a href="https://wa.me/628812514725?text=Halo%20ADINK%20CREW%2C%20saya%20ingin%20konsultasi%20paket%20ruang%20tamu%20dan%20keluarga." target="_blank" rel="noopener">Konsultasikan ruangan ini <span>↗</span></a></div><div class="service-visual"><img src="assets/portfolio/project-13.jpeg" alt="Ruang keluarga hasil pekerjaan ADINK CREW" loading="lazy"></div></article>
 <article class="service-row"><div class="service-no">02 /</div><div class="service-copy"><h3>Kamar Tidur</h3><p>Dipan, wardrobe, meja rias, nakas, panel tempat tidur, dan solusi penyimpanan custom.</p><a href="https://wa.me/628812514725?text=Halo%20ADINK%20CREW%2C%20saya%20ingin%20konsultasi%20paket%20kamar%20tidur." target="_blank" rel="noopener">Konsultasikan ruangan ini <span>↗</span></a></div><div class="service-visual"><img src="assets/portfolio/project-06.jpeg" alt="Wardrobe custom untuk kamar tidur" loading="lazy"></div></article>
-<article class="service-row"><div class="service-no">03 /</div><div class="service-copy"><h3>Kitchen Set</h3><p>Jasa pembuatan kitchen set di Brebes, mulai dari kabinet atas dan bawah, kitchen island, meja dapur, backsplash, hingga penyimpanan custom. Pilihan desain dan material dapat disesuaikan dengan kebutuhan serta anggaran untuk mendapatkan kitchen set murah yang tetap fungsional.</p><a href="kitchen-set-brebes.html">Lihat layanan Kitchen Set Brebes <span>↗</span></a><a href="https://wa.me/628812514725?text=Halo%20ADINK%20CREW%2C%20saya%20ingin%20konsultasi%20paket%20kitchen%20set." target="_blank" rel="noopener">Konsultasikan ruangan ini <span>↗</span></a></div><div class="service-visual"><img src="assets/portfolio/project-14.jpeg" alt="Kitchen set ADINK CREW" loading="lazy"></div></article>
+<article class="service-row"><div class="service-no">03 /</div><div class="service-copy"><h3>Kitchen Set</h3><p>Jasa pembuatan kitchen set di Brebes, mulai dari kabinet atas dan bawah, kitchen island, meja dapur, backsplash, hingga penyimpanan custom. Pilihan desain dan material dapat disesuaikan dengan kebutuhan serta anggaran untuk mendapatkan kitchen set murah yang tetap fungsional.</p><a href="kitchen-set-brebes.html">Lihat layanan Kitchen Set Brebes <span>↗</span></a><a href="https://wa.me/628812514725?text=Halo%20ADINK%20CREW%2C%20saya%20ingin%20konsultasi%20paket%20kitchen%20set." target="_blank" rel="noopener">Konsultasikan ruangan ini <span>↗</span></a></div><div class="service-visual"><img src="assets/portfolio/kitchen-set-custom-brebes.webp" alt="Kitchen set custom warna biru dengan kabinet dan island" loading="lazy"></div></article>
 <article class="service-row"><div class="service-no">04 /</div><div class="service-copy"><h3>Ruang Makan</h3><p>Meja makan, kabinet penyimpanan, bench, dan penataan area makan agar nyaman untuk berkumpul.</p><a href="https://wa.me/628812514725?text=Halo%20ADINK%20CREW%2C%20saya%20ingin%20konsultasi%20paket%20ruang%20makan." target="_blank" rel="noopener">Konsultasikan ruangan ini <span>↗</span></a></div><div class="service-visual"><img src="assets/portfolio/project-08.jpeg" alt="Kabinet dan area makan" loading="lazy"></div></article>
-<article class="service-row"><div class="service-no">05 /</div><div class="service-copy"><h3>Ruang Kerja &amp; Kantor</h3><p>Meja kerja, meja meeting, workstation, kabinet arsip, meja resepsionis, dan interior kantor.</p><a href="https://wa.me/628812514725?text=Halo%20ADINK%20CREW%2C%20saya%20ingin%20konsultasi%20paket%20ruang%20kerja%20dan%20kantor." target="_blank" rel="noopener">Konsultasikan ruangan ini <span>↗</span></a></div><div class="service-visual"><img src="assets/portfolio/project-16.jpeg" alt="Area kerja dan interior kantor" loading="lazy"></div></article>
+<article class="service-row"><div class="service-no">05 /</div><div class="service-copy"><h3>Ruang Kerja &amp; Kantor</h3><p>Meja kerja, meja meeting, workstation, kabinet arsip, meja resepsionis, dan interior kantor.</p><a href="https://wa.me/628812514725?text=Halo%20ADINK%20CREW%2C%20saya%20ingin%20konsultasi%20paket%20ruang%20kerja%20dan%20kantor." target="_blank" rel="noopener">Konsultasikan ruangan ini <span>↗</span></a></div><div class="service-visual service-visual--gallery"><img src="assets/portfolio/kantor-interior-direktur.webp" alt="Interior ruang kerja dan meja direktur" loading="lazy"><img src="assets/portfolio/kantor-workstation.webp" alt="Area kantor dengan workstation dan partisi kaca" loading="lazy"></div></article>
 <article class="service-row"><div class="service-no">06 /</div><div class="service-copy"><h3>Interior Komersial</h3><p>Interior cafe, restoran, toko, lobby, ruang layanan, dan area usaha sesuai identitas bisnis.</p><a href="https://wa.me/628812514725?text=Halo%20ADINK%20CREW%2C%20saya%20ingin%20konsultasi%20paket%20interior%20komersial." target="_blank" rel="noopener">Konsultasikan ruangan ini <span>↗</span></a></div><div class="service-visual"><img src="assets/portfolio/project-05.jpeg" alt="Area makan dan booth komersial" loading="lazy"></div></article>
-<article class="service-row"><div class="service-no">07 /</div><div class="service-copy"><h3>Plafon PVC &amp; Gypsum</h3><p>Jasa pemasangan plafon PVC dan gypsum, desain plafon minimalis, drop ceiling, serta detail pencahayaan sesuai kebutuhan ruang.</p><a href="https://wa.me/628812514725?text=Halo%20ADINK%20CREW%2C%20saya%20ingin%20konsultasi%20jasa%20pemasangan%20plafon%20PVC%20atau%20gypsum." target="_blank" rel="noopener">Konsultasikan pemasangan plafon <span>↗</span></a></div><div class="service-visual" style="display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#dceaf2,#aebfca 52%,#71899b);color:#101f35;text-align:center;padding:20px"><div><span style="display:block;font-size:10px;letter-spacing:.2em">CEILING WORKS</span><strong style="display:block;font:500 clamp(24px,3vw,38px) 'Playfair Display',Georgia,serif;margin-top:12px">PVC &amp; Gypsum</strong><span style="display:block;font-size:9px;letter-spacing:.14em;margin-top:10px">NEAT · CLEAN · FUNCTIONAL</span></div></div></article>
+<article class="service-row"><div class="service-no">07 /</div><div class="service-copy"><h3>Plafon PVC &amp; Gypsum</h3><p>Jasa pemasangan plafon PVC dan gypsum, desain plafon minimalis, drop ceiling, serta detail pencahayaan sesuai kebutuhan ruang.</p><a href="https://wa.me/628812514725?text=Halo%20ADINK%20CREW%2C%20saya%20ingin%20konsultasi%20jasa%20pemasangan%20plafon%20PVC%20atau%20gypsum." target="_blank" rel="noopener">Konsultasikan pemasangan plafon <span>↗</span></a></div><div class="service-visual service-visual--gallery"><img src="assets/portfolio/plafon-pvc-brebes.webp" alt="Plafon PVC putih dengan lis dan lampu dekoratif" loading="lazy"><img src="assets/portfolio/plafon-gypsum-brebes.webp" alt="Plafon gypsum bertingkat dengan pencahayaan LED tersembunyi" loading="lazy"></div></article>
 </div><p style="font-size:11px;color:var(--muted);margin-top:28px;line-height:1.8">Setiap proyek memiliki ukuran, material, dan kebutuhan berbeda. Harga serta detail pekerjaan dikonsultasikan terlebih dahulu sebelum penawaran diberikan.</p>
 </section>
 <section class="portfolio section" id="portfolio"><div class="section-head"><div><div class="section-label"><span>03</span><span>SELECTED WORKS</span></div><h2>Ruang yang telah<br><em>kami kerjakan.</em></h2></div><p>Beberapa dokumentasi progres dan hasil pekerjaan ADINK CREW. Setiap ruang memiliki cerita dan kebutuhan yang berbeda.</p></div><div class="portfolio-grid">
